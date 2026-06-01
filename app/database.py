@@ -1,7 +1,11 @@
 import sqlite3
 import os
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bibliotheque.db')
+# Utilise /tmp sur Render (production), sinon le chemin local
+if os.environ.get('RENDER'):
+    DB_PATH = '/tmp/bibliotheque.db'
+else:
+    DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bibliotheque.db')
 
 def get_db():
     conn = sqlite3.connect(DB_PATH)

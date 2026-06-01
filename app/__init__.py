@@ -11,7 +11,7 @@ def create_app():
         template_folder=os.path.join(BASE_DIR, 'templates'),
         static_folder=os.path.join(BASE_DIR, 'static')
     )
-    app.secret_key = 'bibliotheque_secret_key_2026'
+    app.secret_key = os.environ.get('SECRET_KEY', 'dev-fallback-key')
 
     with app.app_context():
         init_db()
